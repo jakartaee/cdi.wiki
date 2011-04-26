@@ -20,6 +20,8 @@ When you create an issue please set the Affects Version to 1.0 and do not set a 
 
 The current draft of the specification is available on github at [github.com/pmuir/cdi]([github.com/pmuir/cdi) - you are welcome to clone this repository, and create patches and submit pull requests if you wish. It is the duty of the specification lead to ensure that the specification is consistent and well written, so expect some backwards and forwards before your patch is accepted!
 
+Having crafted your changes, please push them to your fork on github, and then create a pull request. This creates an easy forum in which the EG can review your changes.
+
 Guidelines for interacting with the EG
 ----
 
