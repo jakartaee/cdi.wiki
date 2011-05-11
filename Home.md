@@ -6,3 +6,4 @@ Here you can find a collection of resources which will help you understand how C
 You can find the JSR proposal [on the JCP site](http://jcp.org/en/jsr/summary?id=346).
 
 * [[CDI-1.1-Issues]]
+* [[Conference-Call-Info]]
