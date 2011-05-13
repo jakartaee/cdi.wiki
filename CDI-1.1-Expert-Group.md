@@ -1,8 +1,8 @@
 Guidelines for contributing to CDI 1.1 via the Expert Group (EG)
-====
+================================================================
 
 EG Membership
-----
+-------------
 
 We intend to develop CDI 1.1 on an open mailing list, of which all members are consider part of the EG although some discussions may require you to have signed the JSPA in which case you will need to apply via the JCP page. You may just want to have your name listed on the JCP pages also!
 
@@ -12,7 +12,7 @@ JCP page: http://jcp.org/en/jsr/summary?id=346
 We will have occasional phone calls as needed, primarily so that we know how we all sound!
 
 Resources
-----
+---------
 
 In addition to the mailing lists, we use JIRA to track issues [https://issues.jboss.org/browse/CDI](https://issues.jboss.org/browse/CDI). If you want to register an error in the specification (JIRA calls this a *Bug*), request a clarification (JIRA calls this a *Clarification*) or request a new feature (JIRA calls this a *Feature Request*), please create an issue. 
 
@@ -22,8 +22,9 @@ The current draft of the specification is available on github at [github.com/pmu
 
 Having crafted your changes, please push them to your fork on github, and then create a pull request. This creates an easy forum in which the EG can review your changes.
 
+
 Guidelines for interacting with the EG
-----
+--------------------------------------
 
 We hope the EG can be a friendly and informal place to work, and as such we have laid out a few guidelines which it will help if you follow.
 
@@ -37,7 +38,7 @@ Finally, the EG should be a place where consensus is reached, so in general we w
 
 
 Issue Resolution Rules
-======================
+----------------------
 
 For minor issues where there is obvious fix and no one from the EG has commented, a pull request will be created and once reviewed by the spec lead, merged into master.
 
@@ -47,7 +48,7 @@ If the EG cannot reach consensus, then a simple majority will decide the outcome
 
 
 Community Sponsored Issues
-==========================
+--------------------------
 
 There are a number of issues which have merit (i.e. are addressing a valid problem/use case for CDI) but which have not been identified as a priority by the spec lead. If an EG member wishes to see this issue resolved in the spec, then they can sponsor the issue. Practically this means that the sponsor:
 
