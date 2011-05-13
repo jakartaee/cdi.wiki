@@ -7,3 +7,4 @@ You can find the JSR proposal [on the JCP site](http://jcp.org/en/jsr/summary?id
 
 * [[CDI-1.1-Issues]]
 * [[Conference-Call-Info]]
+* [[RI-&-TCK]]
