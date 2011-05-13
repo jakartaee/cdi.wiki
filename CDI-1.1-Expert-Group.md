@@ -34,3 +34,23 @@ Secondly, try to make every post or comment say something meaningful. Endless "I
 Thirdly, please try keep the EG a pleasant place - there is no need for rants, swearing or personal comments - these cannot help the specification in anyway. If you want to make an argument, back it up with concrete statements and examples.
 
 Finally, the EG should be a place where consensus is reached, so in general we won't vote on issues.
+
+
+Issue Resolution Rules
+======================
+
+For minor issues where there is obvious fix and no one from the EG has commented, a pull request will be created and once reviewed by the spec lead, merged into master.
+
+For minor issues where there is discussion about how to fix, and for all major issues, a pull requests created when it appears that a consensus has been reached in the EG.  The pull request will not be merged for at least 2 weeks, giving the EG time to review. If issues are raised by the EG then these will be addressed and the 2 week period restarted.
+
+If the EG cannot reach consensus, then a simple majority will decide the outcome (as determined by the spec lead). A similar 2 week period applies.
+
+
+Community Sponsored Issues
+==========================
+
+There are a number of issues which have merit (i.e. are addressing a valid problem/use case for CDI) but which have not been identified as a priority by the spec lead. If an EG member wishes to see this issue resolved in the spec, then they can sponsor the issue. Practically this means that the sponsor:
+
+* is responsible for the spec changes (with help/review from spec lead)
+* is responsible for TCK tests (help from TCK lead, review from spec lead)
+* is not responsible for implementing the feature in the RI
