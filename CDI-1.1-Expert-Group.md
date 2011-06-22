@@ -18,7 +18,7 @@ In addition to the mailing lists, we use JIRA to track issues [https://issues.jb
 
 When you create an issue please set the Affects Version to 1.0 and do not set a Fix Version. The CDI specification lead (Pete Muir) will check the issue, and either request clarification if the report is not clear, or raise it with the EG to discuss whether it should be fixed for 1.1.
 
-The current draft of the specification is available on github at [github.com/pmuir/cdi]([github.com/pmuir/cdi) - you are welcome to clone this repository, and create patches and submit pull requests if you wish. It is the duty of the specification lead to ensure that the specification is consistent and well written, so expect some backwards and forwards before your patch is accepted!
+The current draft of the specification is available on github at <http://github.com/jboss/cdi> - you are welcome to clone this repository, and create patches and submit pull requests if you wish. It is the duty of the specification lead to ensure that the specification is consistent and well written, so expect some backwards and forwards before your patch is accepted!
 
 Having crafted your changes, please push them to your fork on github, and then create a pull request. This creates an easy forum in which the EG can review your changes.
 
