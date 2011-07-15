@@ -6,8 +6,10 @@ EG Membership
 
 We intend to develop CDI 1.1 on an open mailing list, of which all members are consider part of the EG although some discussions may require you to have signed the JSPA in which case you will need to apply via the JCP page. You may just want to have your name listed on the JCP pages also!
 
-Primary mailing list: [https://lists.jboss.org/mailman/listinfo/cdi-dev](https://lists.jboss.org/mailman/listinfo/cdi-dev)
-JCP page: http://jcp.org/en/jsr/summary?id=346
+* Primary mailing list: <https://lists.jboss.org/mailman/listinfo/cdi-dev>
+* JCP page: <http://jcp.org/en/jsr/summary?id=346>
+* IRC: <irc://freenode.net/#jsr346>
+* Twitter: <https://twitter.com/#!/jsr346>
 
 We will have occasional phone calls as needed, primarily so that we know how we all sound!
 
