@@ -15,6 +15,7 @@ Our next favorite is to join our dedicated feedback list at [[https://lists.jbos
 Resources
 ---------
 
+* [Guidelines for Contributing](CDI-1.1-Expert-Group)
 * [[CDI-1.1-Issues]]
 * [[Conference-Call-Info]]
 * [[RI-&-TCK]]
