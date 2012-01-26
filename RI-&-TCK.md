@@ -7,6 +7,7 @@ TCK
 ---
 
 Red Hat is planning to hire a full time person to work on the CDI TCK. Initially this person will concentrate on:
+
 * converting all existing tests to arquillian
 * increasing coverage around extensions and complex deployment structures, and especially around where these two areas intersect
 * increase coverage as needed elsewhere
