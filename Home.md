@@ -19,7 +19,7 @@ Resources
 * [CDI 1.1 Issues](wiki/CDI-1.1-Issues)
 * [Conference Call Info](wiki/Conference-Call-Info)
 * [RI & TCK](wiki/RI-&-TCK)
-* [Builds of spec and API](http://hudson.jboss.org/jenkins/job/CDI%20Spec/lastSuccessfulBuild/artifact/)
+* [CI Builds of Spec and API](http://hudson.jboss.org/jenkins/job/CDI%20Spec/lastSuccessfulBuild/artifact/)
 
 External Resources
 ------------------
