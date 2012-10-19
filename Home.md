@@ -20,6 +20,7 @@ Resources
 * [Conference Call Info](wiki/Conference-Call-Info)
 * [RI & TCK](wiki/RI-&-TCK)
 * [CI Builds of Spec and API](http://hudson.jboss.org/jenkins/job/CDI%20Spec/lastSuccessfulBuild/artifact/)
+* [CDI Portlet integration - unofficial!](CDI-Portlet-integration)
 
 External Resources
 ------------------
