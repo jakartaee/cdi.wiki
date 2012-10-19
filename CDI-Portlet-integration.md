@@ -123,3 +123,10 @@ In the following cases, a propagated long-running conversation cannot  be restor
 * The container is permitted to arbitrarily destroy any long-running conversation that is associated with no current portlet request, in order to conserve resources.
 
 An event with the `ServletRequestEvent` as the payload and with qualifier `@Initialized(ConversationScoped.class)` is fired when the  conversation context is initialized and an event with qualifier `@Destroyed(ConversationScoped.class)` when the conversation context is destroyed.
+
+Relationship to CDI specification and TCK
+-----------------------------------------
+
+This document describes the integration of CDI with portlets agreed on unofficially by a number of vendors. This document does not describe compatibility requirements for CDI implementations and is not tested by the CDI TCK.
+
+When the portlet spec is updated to define CDI integration, that will take precedence over this document.
