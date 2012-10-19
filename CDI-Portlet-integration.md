@@ -75,3 +75,26 @@ The session context is destroyed:
 * at the very end of any request in which `invalidate()`  was called, after all filters and `ServletRequestListener`s have been called.
 
 An event with the `HttpSessionEvent` as payload and with qualifier `@Initialized(SessionScoped.class)` is fired when the session context is initialized and an event with qualifier `@Destroyed(SessionScoped.class)` when the session context is destroyed.
+
+Application Scope
+-----------------
+
+The application scope is active during:
+
+* the `Portlet.processAction()` method,
+* the `Portlet.render()` method,
+* the `EventPortlet.processEvent()` method or
+* the `ResourceServingPortlet.serveResource()` method
+
+of any portlet request.
+
+The application scope is also active during:
+
+* the `ActionFilter.doFilter()` method,
+* the `EventFilter.doFilter()` method,
+* the `RenderFilter.doFilter()` method, or
+* the `ResourceFilter.doFilter()` method
+
+of any portlet filter.
+
+An event with qualifier `@Initialized(ApplicationScoped.class)` is fired when the application context is initialized and an event with qualifier `@Destroyed(ApplicationScoped.class)` is fired when the application is destroyed. The event payload is the `ServletContextEvent`.
