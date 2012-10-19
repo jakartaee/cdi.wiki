@@ -98,3 +98,28 @@ The application scope is also active during:
 of any portlet filter.
 
 An event with qualifier `@Initialized(ApplicationScoped.class)` is fired when the application context is initialized and an event with qualifier `@Destroyed(ApplicationScoped.class)` is fired when the application is destroyed. The event payload is the `ServletContextEvent`.
+
+Conversation Scope
+------------------
+
+Any portlet request has exactly one associated conversation. The conversation associated with a portlet request is determined at the beginning of the request before calling any `Portlet.processAction()` method, `Portlet.render()` method, `EventPortlet.processEvent()` method or `ResourceServingPortlet.serveResource()` method of any portlet in the web application and during the `ActionFilter.doFilter()` method, the `EventFilter.doFilter()` method, the `RenderFilter.doFilter()` method, or the `ResourceFilter.doFilter()` method of any portlet filter.
+
+If the conversation associated with the current portlet request is in the *transient* state at the end of a servlet request or a portlet request, it is destroyed, and the conversation context is also destroyed.
+
+If the conversation associated with the current portlet request is in the *long-running* state at the end of a  a portlet request, it is not destroyed. The long-running conversation associated with a request may be propagated to any portlet request via use of a request parameter named `cid` containing the unique identifier of the conversation. The application must manage this request parameter.</para>
+
+If the current portlet request is a JSF request, and the conversation is in *long-running& state, it is propagated according to the following rules:
+
+* The long-running conversation context associated with a request that renders a JSF view is automatically propagated to any faces request (JSF form submission) that originates from that rendered page.
+* The long-running conversation context associated with a request that results in a JSF redirect (a redirect resulting from a navigation rule or JSF `NavigationHandler`) is automatically propagated to the resulting non-faces request, and to any other subsequent request to the same URL. This is accomplished via use of a request parameter named `cid` containing the unique identifier of the conversation.
+
+When no conversation is propagated to a portlet request, or if a request parameter named `conversationPropagation` has the value `none` the request is associated with a new transient conversation.
+
+All long-running conversations are scoped to a particular portlet session and may not cross session boundaries.
+
+In the following cases, a propagated long-running conversation cannot  be restored and reassociated with the request:
+
+* When the portlet session is invalidated, all long-running conversation contexts created during the current session are destroyed, after any `Portlet.processAction()` method, `Portlet.render()` method, `EventPortlet.processEvent()` method or `ResourceServingPortlet.serveResource()</literal> method of any portlet in the web application method completes.
+* The container is permitted to arbitrarily destroy any long-running conversation that is associated with no current portlet request, in order to conserve resources.
+
+An event with the `ServletRequestEvent` as the payload and with qualifier `@Initialized(ConversationScoped.class)` is fired when the  conversation context is initialized and an event with qualifier `@Destroyed(ConversationScoped.class)` when the conversation context is destroyed.
