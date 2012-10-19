@@ -2,7 +2,7 @@ Until the portlet specification is updated to describe CDI support, this page re
 
 * Red Hat, Inc. - JBoss. Ken Finnigan (GateIn & JBoss Portlet Bridge)
 * Liferay - Neil Griffin
-* Oracle - Michael Friedman
+* Oracle - Michael Freedman
 
 Injection into Portlets and Portlet Filters
 -------------------------------------------
