@@ -9,10 +9,10 @@ Injection into Portlets and Portlet Filters
 
 Injection into _portlets_ and _portlet filters_, as occurs for _servlets_ and _servlet filters_, is supported.
 
-Contexts
---------
+Request Scope
+-------------
 
-The request context is active during:
+The request scope is active during:
 
 * the `Portlet.processAction()` method,
 * the `Portlet.render()` method,
@@ -21,7 +21,7 @@ The request context is active during:
 
 of any portlet request.
 
-The request context is also active during:
+The request scope is also active during:
 
 * the `ActionFilter.doFilter()` method,
 * the `EventFilter.doFilter()` method,
@@ -30,7 +30,7 @@ The request context is also active during:
 
 of any portlet filter.
 
-The request context is destroyed at the end of the portlet request, after any:
+The request scope is destroyed at the end of the portlet request, after any:
 
 * `Portlet.processAction()` method,
 * `Portlet.render()` method,
@@ -45,3 +45,33 @@ and after all:
 * `ResourceFilter.doFilter()`.
 
 If the context is activated or destroyed due to a portlet request, an event with qualifier `@Initialized(RequestScoped.class)` should be fired when the request context is initialized and an event with qualifier `@Destroyed(RequestScoped.class)` should be fired when the request context is destroyed. The event payload is the `ServletRequestEvent`.
+
+Session Scope
+-------------
+
+The session scope is active during:
+
+* the `Portlet.processAction()` method,
+* the `Portlet.render()` method,
+* the `EventPortlet.processEvent()` method or
+* the `ResourceServingPortlet.serveResource()` method 
+
+of any portlet request.
+
+The session scope is also active during
+
+* the `ActionFilter.doFilter()` method,
+* the `EventFilter.doFilter()` method,
+* the `RenderFilter.doFilter()` method, or 
+* the `ResourceFilter.doFilter()` method
+
+of any portlet filter.
+
+The session context is shared between all portlet requests that occur in the same portlet session for the same portlet window.
+
+The session context is destroyed:
+
+* when the `PortletSession` times out, after all `HttpSessionListener`s have been called, and 
+* at the very end of any request in which `invalidate()`  was called, after all filters and `ServletRequestListener`s have been called.
+
+An event with the `HttpSessionEvent` as payload and with qualifier `@Initialized(SessionScoped.class)` is fired when the session context is initialized and an event with qualifier `@Destroyed(SessionScoped.class)` when the session context is destroyed.
