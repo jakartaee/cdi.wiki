@@ -1,6 +1,6 @@
 Until the portlet specification is updated to describe CDI support, this page records how Portlet/CDI integration should work. Currently signed up to support this are:
 
-* Red Hat, Inc. - JBoss. Ken Finnigan (GateIn & JBoss Portlet Bridge)
+* Red Hat, Inc. (JBoss) - Ken Finnigan (GateIn & JBoss Portlet Bridge)
 * Liferay - Neil Griffin
 * Oracle - Michael Freedman
 * eXoplatform - Julien Viet (GateIn Portlet Container lead)
