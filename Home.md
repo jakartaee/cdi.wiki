@@ -27,3 +27,13 @@ External Resources
 
 * [Java EE Compatibility Guidelines](http://java.net/projects/javaee-spec/pages/CompatibilityRequirements)
 * [JCP Pages](http://jcp.org/en/jsr/summary?id=346)
+
+Schedule
+--------
+
+Public review draft submitted: Oct 26
+Public review starts: Nov 1
+Public review done: Dec 1
+PFD submitted: Feb 12
+Final ballot: Feb 19
+Release: March 15
