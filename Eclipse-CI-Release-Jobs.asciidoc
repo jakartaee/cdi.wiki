@@ -3,7 +3,13 @@ The CDI project Eclipse Jenkins CII environment and jobs is located at https://c
 The current set of jobs include:
 
 * CDI Release - A maven job to perform a CDI staging release from the prepared branch given by the BRANCH parameter. The specification is built using the ${SPEC_LICENSE} license type and REVISION parameter for the revremark. This currently expects that the branch is manually updated with the version to release checked into the poms, and then updated to the next SNAPSHOT version after. 
-* CDI-TCK-Release-Job - A maven release job that uses the maven:release plugin to release a version of the CDI TCK. The parameters are:
+* CDI-TCK-Release-JDK11 - A maven release job that uses the maven:release plugin to release a version of the CDI TCK using JDK 11. The parameters are:
+** RELEASE_VERSION - The x.y.z version string to use for the release
+** DEV_VERSION - The next version of the development branch
+** OVERWRITE - Should the release tag be overwritten
+** DIST_BUILD_WELD_VERSION - The version of Weld to include in the TCK dist
+** CDI_TCK_REPO_BRANCH - the branch from the https://github.com/eclipse-ee4j/cdi-tck repo to release
+* CDI-TCK-Release-JDK8 - A maven release job that uses the maven:release plugin to release a version of the CDI TCK using JDK 8. The parameters are:
 ** RELEASE_VERSION - The x.y.z version string to use for the release
 ** DEV_VERSION - The next version of the development branch
 ** OVERWRITE - Should the release tag be overwritten
