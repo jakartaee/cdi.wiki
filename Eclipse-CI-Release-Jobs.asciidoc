@@ -1,5 +1,7 @@
+## Eclipse CI Jobs Home Page
 The CDI project Eclipse Jenkins CII environment and jobs is located at https://ci.eclipse.org/cdi/.
 
+### Current Jobs
 The current set of jobs include:
 
 * CDI Release - A maven job to perform a CDI staging release from the prepared branch given by the BRANCH parameter. The specification is built using the ${SPEC_LICENSE} license type and REVISION parameter for the revremark. This currently expects that the branch is manually updated with the version to release checked into the poms, and then updated to the next SNAPSHOT version after. 
@@ -47,3 +49,31 @@ and builds and releases it to the Nexus repo for publishing to Maven central.
 ** DRY_RUN - Don't actually release the staging repository given by ID. Useful in combination with LIST_REPOS.
 * GlassfishTCKRun - setup to debug running Glassfish against the CDI TCK
 * Java11Test - test shell script to validate how to access Java 11 JDK
+
+### Dealing with Staging Repositories
+the CI release jobs create staging releases in the https://jakarta.oss.sonatype.org/ repository. Snapshots are available under
+https://jakarta.oss.sonatype.org/content/repositories/snapshots/ and staged is available under
+https://jakarta.oss.sonatype.org/content/repositories/staging/.
+
+The org.eclipse.ee4j:project:1.0.6 parent pom defines profiles that make these repositories visible under profiles with the ids snapshot and staging.
+
+If you include this parent pom in you project:
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" ...>
+    <parent>
+        <groupId>org.eclipse.ee4j</groupId>
+        <artifactId>project</artifactId>
+        <version>1.0.6</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>jakarta.enterprise</groupId>
+    <artifactId>cdi-tck-parent</artifactId>
+    <packaging>pom</packaging>
+    <version>4.1.0-SNAPSHOT</version>
+    <name>Jakarta CDI TCK</name>
+...
+```
+
+Then you can build against staged or snapshot builds by specifying -Pstaging and/or -Psnapshots.
