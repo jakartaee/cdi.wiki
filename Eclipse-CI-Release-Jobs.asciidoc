@@ -4,7 +4,15 @@ The CDI project Eclipse Jenkins CII environment and jobs is located at https://c
 ### Current Jobs
 The current set of jobs include:
 
-* CDI Release - A maven job to perform a CDI staging release from the prepared branch given by the BRANCH parameter. The specification is built using the ${SPEC_LICENSE} license type and REVISION parameter for the revremark. This currently expects that the branch is manually updated with the version to release checked into the poms, and then updated to the next SNAPSHOT version after. 
+* CDI Release-JDK11 - A maven release job that uses the release job that uses the maven:release plugin to release a version of the CDI API using JDK 11. The parameters are:
+** RELEASE_VERSION - The x.y.z version string to use for the release
+** DEV_VERSION - The next version of the development branch
+** OVERWRITE - Should the release tag be overwritten
+** BRANCH - the branch from the https://github.com/eclipse-ee4j/cdi repo to release
+** DRY_RUN - Pass the --dryRun flag to release and deploy commands
+** LICENSE - The license type to use with the specpfication build
+** REVISION - The revremark value in the cdi-spec.asciidoc header
+* CDI Release - (OLD) A maven job to perform a CDI staging release from the prepared branch given by the BRANCH parameter. The specification is built using the ${SPEC_LICENSE} license type and REVISION parameter for the revremark. This currently expects that the branch is manually updated with the version to release checked into the poms, and then updated to the next SNAPSHOT version after. 
 * CDI-TCK-Release-JDK11 - A maven release job that uses the maven:release plugin to release a version of the CDI TCK using JDK 11. The parameters are:
 ** RELEASE_VERSION - The x.y.z version string to use for the release
 ** DEV_VERSION - The next version of the development branch
