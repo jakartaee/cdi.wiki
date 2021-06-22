@@ -59,3 +59,5 @@ External Resources
 * [Jakarta Contexts and Dependency Injection](https://projects.eclipse.org/projects/ee4j.cdi)
 * [Jakarta CDI Specification Pages](https://jakarta.ee/specifications/cdi/)
 * [Jakarta TCK Process](https://jakarta.ee/committees/specification/tckprocess/)
+
+If you are interested in CDI Lite, more info are [here](https://github.com/eclipse-ee4j/cdi/wiki/CDI-Lite)
