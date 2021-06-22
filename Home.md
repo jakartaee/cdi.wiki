@@ -60,4 +60,7 @@ External Resources
 * [Jakarta CDI Specification Pages](https://jakarta.ee/specifications/cdi/)
 * [Jakarta TCK Process](https://jakarta.ee/committees/specification/tckprocess/)
 
+CDI Lite
+------------------
+
 If you are interested in CDI Lite, more info are [here](https://github.com/eclipse-ee4j/cdi/wiki/CDI-Lite)
