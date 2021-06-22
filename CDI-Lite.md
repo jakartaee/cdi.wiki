@@ -5,11 +5,11 @@ Yes, CDI Lite is prt of CDI Full specification. Any compatible implementations m
 ## Where CDI Lite consists of?
 CDI Lite only takes some partial CDI APIs/SPIs, such as ConversationScoped annotation excluded from CDI Lite.
 ## What is the CDI Lite extension model
-The new extension SPI for CDI Lite is under https://github.com/eclipse-ee4j/cdi/tree/master/api/src/main/java/jakarta/enterprise/inject/build/compatible/spi and https://github.com/eclipse-ee4j/cdi/tree/master/api/src/main/java/jakarta/enterprise/lang/model.
+The new extension SPI for CDI Lite can be found [here](https://github.com/eclipse-ee4j/cdi/tree/master/api/src/main/java/jakarta/enterprise/inject/build/compatible/spi) and models can be found [here](https://github.com/eclipse-ee4j/cdi/tree/master/api/src/main/java/jakarta/enterprise/lang/model).
 ## Will the CDI Lite extension API/SPIs be available to CDI Full?
 Yes, these new extension API/SPIs should work on both build time and run time. Obviously, you might get different exception at different phrase.
 ## Will the new CDI Lite extension work with the traditional Portal Extensions?
-<more info to be provided>
+More info to be provided
 
 
 ## In progress
