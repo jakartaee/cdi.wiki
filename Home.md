@@ -3,9 +3,9 @@ CDI Development
 
 Below is a collection of resources and information that explain how CDI is developed, what decision process is in play and how you can contribute.
 
-The current draft of specification can be seen here on GH; in case you want to see some already released version, you can look at [Jakarta website](https://jakarta.ee/specifications/cdi/) or [cdi-spec.org site](http://www.cdi-spec.org/download/).
+The current draft of specification can be seen here on GH; in case you want to see some already released version, you can look at [Jakarta website](https://jakarta.ee/specifications/cdi/) or [CDI GitHub pages site](https://eclipse-ee4j.github.io/cdi/).
 
-In case you are looking for CDI TCKs, those are located in a separate [GH repository](https://github.com/eclipse-ee4j/cdi-tck).
+In case you are looking for CDI TCKs, those are located in a separate [GH repository](https://github.com/eclipse-ee4j/cdi-tck) and available in the Eclipse [ee4j.cdi downloads](https://download.eclipse.org/ee4j/cdi).
 
 Providing Feedback
 ------------------
