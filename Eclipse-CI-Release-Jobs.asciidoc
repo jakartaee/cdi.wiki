@@ -1,87 +1,94 @@
 ## Eclipse CI Jobs Home Page
-The CDI project Eclipse Jenkins CII environment and jobs is located at https://ci.eclipse.org/cdi/.
+The CDI project Eclipse Jenkins CI environment and jobs are located at
+https://ci.eclipse.org/cdi/.
 
 ### Current Jobs
-The current set of jobs include:
+The set of jobs actively used for releasing CDI:
 
-* CDI Release-JDK11 - A maven release job that uses the release job that uses the maven:release plugin to release a version of the CDI API using JDK 11. The parameters are:
+* https://ci.eclipse.org/cdi/job/CDI%20Release-JDK17/[CDI Release-JDK17] - A maven
+release job that stages a release of the CDI API using JDK 17. Also stages relocation
+artifacts - this is to be removed past 5.0.
+<br/>
+There is also an option to perform a direct release without staging - this should NOT
+be used for Final releases.
+Parameters:
 ** RELEASE_VERSION - The x.y.z version string to use for the release
 ** DEV_VERSION - The next version of the development branch
-** OVERWRITE - Should the release tag be overwritten
-** BRANCH - the branch from the https://github.com/eclipse-ee4j/cdi repo to release
-** DRY_RUN - Pass the --dryRun flag to release and deploy commands
-** LICENSE - The license type to use with the specpfication build
+** OVERWRITE - Should existing release tag be deleted and moved
+** BRANCH - The branch of the https://github.com/jakartaee/cdi repository to release from
+** LICENSE - The license type to use with the specification build
 ** REVISION - The revremark value in the cdi-spec.asciidoc header
-* CDI Release - (OLD) A maven job to perform a CDI staging release from the prepared branch given by the BRANCH parameter. The specification is built using the ${SPEC_LICENSE} license type and REVISION parameter for the revremark. This currently expects that the branch is manually updated with the version to release checked into the poms, and then updated to the next SNAPSHOT version after. 
-* CDI-TCK-Release-JDK11 - A maven release job that uses the maven:release plugin to release a version of the CDI TCK using JDK 11. The parameters are:
+** DIRECT_PUBLISH - If true, publish directly to Maven Central using `-Poss-release` instead of staging. Use only for non-final releases.
+
+* https://ci.eclipse.org/cdi/job/CDI-TCK-Release-JDK17/[CDI-TCK-Release-JDK17] - CDI TCK
+release job that uses JDK 17 to create and upload a ZIP file but also does a staging
+release.
+<br/>
+There is also an option to perform a direct release without staging - this should NOT
+be used for Final releases.
+Parameters:
 ** RELEASE_VERSION - The x.y.z version string to use for the release
 ** DEV_VERSION - The next version of the development branch
-** OVERWRITE - Should the release tag be overwritten
-** DIST_BUILD_WELD_VERSION - The version of Weld to include in the TCK dist
-** CDI_TCK_REPO_BRANCH - the branch from the https://github.com/eclipse-ee4j/cdi-tck repo to release
-* CDI-TCK-Release-JDK8 - A maven release job that uses the maven:release plugin to release a version of the CDI TCK using JDK 8. The parameters are:
-** RELEASE_VERSION - The x.y.z version string to use for the release
-** DEV_VERSION - The next version of the development branch
-** OVERWRITE - Should the release tag be overwritten
-** DIST_BUILD_WELD_VERSION - The version of Weld to include in the TCK dist
-** CDI_TCK_REPO_BRANCH - the branch from the https://github.com/eclipse-ee4j/cdi-tck repo to release
-* CDI-Weld-TCK-Run - CI job to download the indicated CDI TCK and run the Weld against it using the weld/jboss-tck-runner example from the TCK dist. The parameters are:
-** TCK_VERSION - The version of the TCK dist to test against
-** STAGING - Enable the staging repository for the run to pull in staged but not released artifacts
-* CDIReleaseScript - An older CDI staging release script from EE4J_8 branch used for EE8 releases
-* CDISpec - CDI spec build script that builds the ${BRANCH} branch with the ${LICENSE} license type and ${REVISION} revremark
-* CleanDownloads - Freestyle script to remove/mv contents from the download.eclipse.org/ee4j/cdi directory. It has the files to remove hardcoded in the script section, so edit to specify what to clean from the download directory.
-* DependencyInjectionFreestyleRelease -  A maven release job that uses the maven:release plugin to release a version of the dependency-injection project. The parameters are:
-** RELEASE_VERSION - The x.y.z version string to use for the release
-** DEV_VERSION - The next version of the development branch
-** OVERWRITE - Should the release tag be overwritten
-** BRANCH - the branch from the https://github.com/eclipse-ee4j/injection-api repo to release
-* DependencyInjectionSnapshotRelease - Build a SNAPSHOT of Dependency Injection API release project from the master branch
-* DependencyInjectionTCKDistBuild - Build of the DI TCK binary distribution and upload to download.eclipse.org/ee4j/cdi This simply builds the current master branch of https://github.com/eclipse-ee4j/injection-tck, so it must be setup with the correct version in the poms for the release. The parameters are:
-** LICENSE - The license to use for the build. It should be LICENSE.txt for ASL on builds released to maven central,
-and EFTL.txt for the final version to be promted as the official specification TCK build for certifications.
-** SKIP_UPLOAD - Flag indicating if the upload should be skipped
-** SPEC_VERSION - The current major.minor version of the injection spec used the directory target under download.eclipse.org/ee4j/cdi/inject to upload the build to.
-* DI-Weld-TCK-Run - Run the master branch injection-tck/example maven project to produce a DI TCK run.
-* DIReleaseScript - Older Dependency Injection release script that takes indicated RELEASE_VERSION tag
-and builds and releases it to the Nexus repo for publishing to Maven central.
-* DISpec - DI spec release script from master branch of https://github.com/eclipse-ee4j/injection-spec/
-** STATUS - The status of the specification
-* DropStagingRepo - Job to drop a staging repo using the org.sonatype.plugins:nexus-staging-maven-plugin. Parameters:
-** DROP_ID - ID of repository to drop, e.g., jakartaenterprise-1031
-** LIST_REPOS - Flag to also list the staging repository ids visible to the Jenkins user
-* ListStagingRepo - List the staging nexus repository ids visible to the Jenkins user
-* MavenCentralRelease - Simple job to release a staging repository to maven central using the org.sonatype.plugins:nexus-staging-maven-plugin. Parameters:
-** ID - staging repository id to release
-** LIST_REPOS - Flag to also list the staging repository ids visible to the Jenkins user
-** DRY_RUN - Don't actually release the staging repository given by ID. Useful in combination with LIST_REPOS.
-* GlassfishTCKRun - setup to debug running Glassfish against the CDI TCK
-* Java11Test - test shell script to validate how to access Java 11 JDK
+** OVERWRITE - Should existing release tag be deleted and moved
+** DIST_BUILD_WELD_VERSION - Note that for Alpha/Beta releases, there may not be a compatible Weld version yet - that is expected and the job should not fail because of it.
+** CDI_TCK_REPO_BRANCH - CDI TCK repo branch from which you want to make a release
+** TCK_DIST_ONLY - Don't release the TCK, just build and upload the TCK dist to https://download.eclipse.org/jakartaee/cdi/x.y
+** LICENSE_FILE - Which license file to include in the dist. A final release should use the EFTL.txt
+** DIRECT_PUBLISH - If true, the release will be pushed directly into Maven Central, skipping the staging phase.
 
-### Dealing with Staging Repositories
-the CI release jobs create staging releases in the https://jakarta.oss.sonatype.org/ repository. Snapshots are available under
-https://jakarta.oss.sonatype.org/content/repositories/snapshots/ and staged is available under
-https://jakarta.oss.sonatype.org/content/repositories/staging/.
+* https://ci.eclipse.org/cdi/job/Maven%20Central%20Release/[Maven Central Release] - This
+job promotes previously staged CDI or CDI TCK artifacts from the Eclipse Nexus staging
+repository to Maven Central.
+<br/>
+It checks out the release tag to ensure correct version resolution, then runs the
+`promote-stage` profile. In case of CDI API, it does so for both main (`jakarta.cdi`)
+and relocation (`jakarta.enterprise`) artifacts. This should be removed past 5.0.
+Parameters:
+** PROJECT_ID - Is this a release of CDI artifacts or CDI TCK? Chosen repo is checked out as base for issuing the stage-promote commands.
+** RELEASE_VERSION - The x.y.z version tag to check out and promote.
 
-The org.eclipse.ee4j:project:1.0.6 parent pom defines profiles that make these repositories visible under profiles with the ids snapshot and staging.
+* https://ci.eclipse.org/cdi/job/List%20Staging%20Repo%20List%20OR%20Drop/[List Staging Repo List OR Drop] -
+This job allows to list or drop staging repos for either CDI or CDI TCKs.
+Parameters:
+** PROJECT_ID - Is this a release of CDI artifacts or CDI TCK? Chosen repo is checked out as base for issuing the stage-promote commands.
+** RC_ACTION - Choose an action to perform.
+*** List - lists all staged artifacts for a given project, these can be in various stages ranging from failed to published
+*** Drop - drops a specific staged artifact based on an ID. Run "list" action first to get this ID from log, then fill it under the DEPLOYMENT_ID variable.
+*** Drop-failed - drops all failed staged artifacts, typically useful if there was a problem during release
+** DEPLOYMENT_ID - Used with the drop function if you want to drop a SPECIFIC staged artifact regardless of what state it is in (VALIDATED/FAILED). In order to get this ID, run the list function first and you should find it in the log output.
+** BRANCH_NAME - Branch to operate from - main should be the go-to option most of the time
 
-If you include this parent pom in you project:
+### Legacy Jobs
+The Jenkins instance still contains a number of older jobs - for example the JDK 8
+and JDK 11 release jobs, the `maven-release-plugin`-based jobs, the OSSRH
+(`jakarta.oss.sonatype.org`) staging jobs, the Dependency Injection (`DI*`) jobs, and
+various one-off scripts. These are no longer used for the current release process and
+are intentionally not documented here. They are retained for historical reference only
+and should not be relied upon.
 
-```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" ...>
-    <parent>
-        <groupId>org.eclipse.ee4j</groupId>
-        <artifactId>project</artifactId>
-        <version>1.0.6</version>
-    </parent>
+### Staging Setup
+The CI release jobs deploy to an Eclipse Nexus staging repository at
+https://repo.eclipse.org/, rather than to the old OSSRH
+(`jakarta.oss.sonatype.org`) instance. The CDI staging repository is
+`cdi-maven2-staging`, i.e. artifacts are staged under
+https://repo.eclipse.org/repository/cdi-maven2-staging/.
 
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>jakarta.enterprise</groupId>
-    <artifactId>cdi-tck-parent</artifactId>
-    <packaging>pom</packaging>
-    <version>4.1.0-SNAPSHOT</version>
-    <name>Jakarta CDI TCK</name>
-...
-```
+Staging behaviour is provided by the `org.eclipse.ee4j:project` parent pom (currently
+version `2.0.5`) via the following profiles:
 
-Then you can build against staged or snapshot builds by specifying -Pstaging and/or -Psnapshots.
+* `stage-release` - deploys release artifacts to the Nexus staging repository given by
+the `nexus.staging.repository` property, e.g.
+`-Pstage-release -Dnexus.staging.repository=cdi-maven2-staging`.
+* `oss-release` - publishes artifacts directly to Maven Central (via the Central
+Publishing plugin). Used for non-final releases when `DIRECT_PUBLISH=true`.
+* `promote-stage` - promotes (syncs) a staged repository to Maven Central using the
+`central-staging-plugins` `rc-sync` goal, e.g.
+`-Ppromote-stage -Dnexus.staging.repository=cdi-maven2-staging`.
+* `staged` - makes the Eclipse Nexus staging content available as a Maven repository
+(`https://repo.eclipse.org/repository/ee4j-staging/`, a group repository that
+aggregates the project staging repositories). Activate with `-Pstaged` to build
+against artifacts that have been staged but not yet released to Maven Central - for
+example, building or releasing the CDI TCK against a staged (but not yet promoted)
+CDI API.
+* `snapshots` - makes the Central Portal snapshots repository available for consuming
+SNAPSHOT artifacts.
