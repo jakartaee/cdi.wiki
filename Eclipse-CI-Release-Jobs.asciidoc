@@ -33,7 +33,7 @@ Parameters:
 ** DIST_BUILD_WELD_VERSION - Note that for Alpha/Beta releases, there may not be a compatible Weld version yet - that is expected and the job should not fail because of it.
 ** CDI_TCK_REPO_BRANCH - CDI TCK repo branch from which you want to make a release
 ** TCK_DIST_ONLY - Don't release the TCK, just build and upload the TCK dist to https://download.eclipse.org/jakartaee/cdi/x.y
-** LICENSE_FILE - Which license file to include in the dist. A final release should use the EFTL.txt
+** LICENSE_FILE - Which license file to include in the dist. A final release should use the EFTL.md
 ** DIRECT_PUBLISH - If true, the release will be pushed directly into Maven Central, skipping the staging phase.
 
 * https://ci.eclipse.org/cdi/job/Maven%20Central%20Release/[Maven Central Release] - This
